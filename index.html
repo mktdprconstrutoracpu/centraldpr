@@ -4296,7 +4296,12 @@
                     .order('ordem');
                 if (e2) throw e2;
 
-                renderizarExtrato(unidades, parcelas || []);
+                // (04/12/2026) linhas do periodo da comissao do corretor: sem valor da construtora,
+                // o cliente nao deve nada a DPR nelas (mesma regra do Financeiro). Antes apareciam
+                // como R$ 0,00 "Em atraso" e entravam nas contas. Ficam fora do extrato.
+                const doCliente = (parcelas || []).filter((p) => Number(p.parcela_construtora) > 0 || Number(p.parcela_corrigida) > 0);
+
+                renderizarExtrato(unidades, doCliente);
             } catch (e) {
                 console.error('[extrato]', e);
                 mostrarAviso(
