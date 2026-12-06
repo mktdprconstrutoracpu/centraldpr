@@ -4748,6 +4748,9 @@
             mostrarNaCaixa((galeriaAtual + passo + n) % n);
         }
         function urlDaFotoDaObra(caminho) {
+            // (06/12/2026) foto guardada por ENDERECO completo (ex.: imagens ilustrativas no site da Central,
+            // fotos/obra-ilustrativa/) passa direto; o resto e caminho no bucket "obras" do Supabase.
+            if (/^https:\/\//.test(caminho || '')) return caminho;
             const r = sb.storage.from('obras').getPublicUrl(caminho);
             return r && r.data && r.data.publicUrl ? r.data.publicUrl : '';
         }
