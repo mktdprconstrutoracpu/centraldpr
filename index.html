@@ -4887,11 +4887,13 @@
                     + '<img loading="lazy" alt="' + escapar(f.t) + '" src="' + escapar(f.src) + '">'
                     + (i === 2 && n > 3 ? '<span class="obra-mosaico-mais">+' + (n - 3) + '</span>' : '')
                     + '</a>').join('');
+                // (07/12/2026) sem foto: nada de quadrado "sem foto"; o cartao fica so com o texto, em uma coluna
                 const mosaico = n
                     ? '<div class="obra-mosaico n' + Math.min(n, 3) + '">' + quadros + '</div>'
-                    : '<div class="obra-mosaico vazio">sem foto</div>';
+                    : '';
                 return cabeca
-                    + '<article class="obra-etapa atual publicada" data-id="' + escapar(a.id) + '">'
+                    + '<article class="obra-etapa atual publicada' + (n ? '' : ' sem-fotos') + '" data-id="' + escapar(a.id) + '"'
+                    +   (n ? '' : ' style="grid-template-columns:1fr"') + '>'
                     +   mosaico
                     +   '<div class="obra-texto">'
                     +     '<div class="obra-selo">' + escapar(etapa || 'Atualização')
